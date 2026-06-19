@@ -1,0 +1,38 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+myenv/
+.venv/
+venv/
+env/
+ENV/
+
+# Django local database
+db.sqlite3
+db.sqlite3-journal
+
+# Django uploaded media and generated files
+media/
+artist_photos/
+album_covers/
+songs/
+
+# Environment and local settings
+.env
+.env.*
+*.local
+
+# Test, coverage, and tooling output
+.coverage
+.coverage.*
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
