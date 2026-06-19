@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block list_content %}
+<h2>Dashboard</h2>
+
+<table border="1">
+    <tr>
+        <th>Module</th>
+        <th>Total</th>
+    </tr>
+    <tr>
+        <td>Artists</td>
+        <td>{{ total_artists }}</td>
+    </tr>
+    <tr>
+        <td>Albums</td>
+        <td>{{ total_albums }}</td>
+    </tr>
+    <tr>
+        <td>Songs</td>
+        <td>{{ total_songs }}</td>
+    </tr>
+    <tr>
+        <td>Genres</td>
+        <td>{{ total_genres }}</td>
+    </tr>
+</table>
+{% endblock %}
+
+{% block form_content %}
+<h3>Quick Links</h3>
+
+<p><a href="/artist/">Manage Artist</a></p>
+<p><a href="/album/">Manage Album</a></p>
+<p><a href="/genre/">Manage Genre</a></p>
+<p><a href="/song/">Manage Song</a></p>
+{% endblock %}

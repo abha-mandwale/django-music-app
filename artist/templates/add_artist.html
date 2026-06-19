@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block list_content %}
+
+    <table border="1">
+        <tr>
+            <th>Artist ID</th>
+            <th>Name</th>
+            <th>Bio</th>
+            <th>Genres</th>
+            <th>Actions</th>
+        </tr>
+        {% for artist in artists %}
+        <tr>
+            <td>{{ artist.artist_id }}</td>
+            <td>{{ artist.artist_name }}</td>
+            <td>{{ artist.bio }}</td>
+            <td>{{ artist.genres.all|join:", " }}</td>
+            <td>
+                <a href="{% url 'edit_artist' artist.artist_id %}">Edit</a> |
+                <a href="{% url 'delete_artist' artist.artist_id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}    
+    </table>
+
+{% endblock %}
+
+{% block form_content %}
+    <h1>{% if artist %}Edit Artist{% else %}Add New Artist{% endif %}</h1>
+    <form method="post" action="{% if artist %}{% url 'edit_artist' artist.artist_id %}{% else %}{% url 'artist' %}{% endif %}">
+        {% csrf_token %}
+        {% if message %}
+            <p style="color: rgb(43, 106, 66);">{{ message }}</p>
+        {% endif %}
+        <label for="name">Artist Name:</label>
+        <input type="text" id="name" name="artist_name" value="{{ artist.artist_name }}" required>
+        <br>
+        <label for="bio">Bio:</label>
+        <textarea id="bio" name="bio" required>{{ artist.bio }}</textarea>
+        <br>
+        <label for="genres">Genres:</label>
+        <select id="genre_ids" name="genre_ids" multiple>
+            {% for genre in genres %}
+                {{ genre.genre_name }}
+                <option value="{{ genre.genre_id }}" {% if genre in artist.genres.all %}selected{% endif %}>{{ genre.name }}</option>
+            {% endfor %}
+        </select>   
+        <br>
+        <button type="submit">{% if artist %}Update Artist{% else %}Add Artist{% endif %}</button>
+    </form>
+    
+{% endblock %}

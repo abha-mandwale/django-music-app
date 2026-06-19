@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block form_content %}
+    <h1>Add New Album</h1>
+    <form method="post" action="{% url 'album' %}">
+        {% csrf_token %}
+        {% if message %}
+            <p style="color: rgb(43, 106, 66);">{{ message }}</p>
+        {% endif %}
+        <label for="title">Album Title:</label>
+        <input type="text" id="title" name="album_name" required>
+        <br>
+        <label for="artist">Artist:</label>
+        <select id="artist_id" name="artist_id" required>
+            <option value="">Select Artist</option>
+            {% for artist in artists %}
+                <option value="{{ artist.artist_id }}">{{ artist.artist_name }}</option>
+            {% endfor %}
+        </select>   
+        
+        <br>
+        <label for="release_date">Release Date:</label>
+        <input type="date" id="release_date" name="release_date" required>
+        <br>
+        <label for="cover_image" style="display: block;">Cover Image:</label>
+        <input type="file" id="cover_image" name="cover_image" accept="image/*">
+        <br>
+        <button type="submit">Add Album</button>
+    </form>
+{% endblock %}
+{% block list_content %}
+    <table border="1">
+        <tr>
+            <!-- <th>Cover Image</th> -->
+            <th>Album ID</th>
+            <th>Title</th>
+            <th>Release Date</th>
+            <th>Actions</th>
+        </tr>
+        {% for album in albums %}
+        <tr>
+            <!-- <td><img src="" alt="Cover Image" width="100"></td> -->
+            <td>{{ album.album_id }}</td>
+            <td>{{ album.album_name }}</td>
+            <td>{{ album.release_date }}</td>   
+            <td>
+                <a href="">Edit</a> |
+                <a href="">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}    
+    </table>
+{% endblock %}

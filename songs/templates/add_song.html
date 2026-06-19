@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block form_content %}
+    <h1>Add a New Song</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% if message %}
+            <p style="color: rgb(43, 106, 66);">{{ message }}</p>
+        {% endif %}
+        <label for="title">Song Title:</label>
+        <input type="text" id="title" name="song_name" required>
+        <br>
+        <label for="artist">Artist:</label>
+        <select id="artist_id" name="artist_id" required>
+            <option value="">Select Artist</option>
+            {% for artist in artists %}
+                <option value="{{ artist.artist_id }}">{{ artist.artist_name }}</option>
+            {% endfor %}
+        </select>  
+        <br>
+        <label for="album">Album:</label>
+        <select id="album_id" name="album_id" >
+            <option value="">Select Album</option>
+            {% for album in albums %}
+                <option value="{{ album.album_id }}">{{ album.album_name }}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <label for="duration">Duration (in seconds):</label>
+        <input type="number" id="duration" name="duration" required>
+        <br>
+        <label for="genres">Genres:</label>
+        <select id="genre_ids" name="genre_ids" multiple>
+            {% for genre in genres %}
+                {{ genre.genre_name }}
+                <option value="{{ genre.genre_id }}">{{ genre.name }}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <label for="audio_file" style="display: block;">Audio File:</label>
+        <input type="file" id="audio_file" name="audio_file" accept="audio/*">
+        <br>
+        <button type="submit">Add Song</button>
+    </form>
+{% endblock %}
+{% block list_content %}
+    <table border="1">
+        <tr>
+            <th>Song ID</th>
+            <th>Title</th>
+            <th>Artist Name</th>
+            <th>Album Name</th>
+            <th>Genre Name</th>
+            <th>Duration (seconds)</th>
+            <th>Actions</th>
+        </tr>
+        {% for song in songs %}
+        <tr>
+            <td>{{ song.song_id }}</td>
+            <td>{{ song.song_name }}</td>
+            <td>{% for artist in song.artist.all %}{{ artist.artist_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+            <td>{{ song.album.album_name }}</td>
+            <td>{% for genre in song.genre.all %}{{ genre.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+            <td>{{ song.duration }}</td>
+            <td>
+                <a href="">Edit</a> |
+                <a href="">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

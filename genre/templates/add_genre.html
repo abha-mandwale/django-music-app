@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block form_content %}
+    <h1>Add New Genre</h1>
+    <form method="post" action="{% url 'genre' %}">
+        {% csrf_token %}
+        {% if message %}
+            <p style="color: rgb(43, 106, 66);">{{ message }}</p>
+        {% endif %}
+        <label for="name">Genre Name:</label>
+        <input type="text" id="name" name="genre_name" required>
+        <br>
+        <label for="description">Description:</label>
+        <textarea id="description" name="description" ></textarea>
+        <br>
+        <button type="submit">Add Genre</button>
+    </form>
+{% endblock %}
+{% block list_content %}
+    <table border="1">
+        <tr>
+            <th>Genre ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+        {% for genre in genres %}
+        <tr>
+            <td>{{ genre.genre_id }}</td>
+            <td>{{ genre.name }}</td>
+            <td>{{ genre.description }}</td>
+            <td>
+                <a href="">Edit</a> |
+                <a href="">Delete</a>
+            
+        </tr>
+        {% endfor %}    
+    </table>
+{% endblock %}
